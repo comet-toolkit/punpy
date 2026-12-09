@@ -4,7 +4,6 @@ from multiprocessing import Pool
 
 import comet_maths as cm
 import numpy as np
-from inspect import signature
 
 import punpy.utilities.utilities as util
 

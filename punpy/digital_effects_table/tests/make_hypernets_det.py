@@ -1,7 +1,6 @@
 import obsarray
 import xarray as xr
 from variables import L0_IRR_VARIABLES, CAL_VARIABLES
-import numpy as np
 
 ds_in = xr.open_dataset("test_l0.nc")  # read digital effects table
 ds_cal = xr.open_dataset("test_cal.nc")  # read digital effects table

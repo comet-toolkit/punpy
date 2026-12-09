@@ -6,11 +6,9 @@ import os.path
 import unittest
 
 import numpy as np
-import numpy.testing as npt
 import xarray as xr
 import obsarray
 
-from punpy import MeasurementFunction, MCPropagation
 
 """___Authorship___"""
 __author__ = "Pieter De Vis"

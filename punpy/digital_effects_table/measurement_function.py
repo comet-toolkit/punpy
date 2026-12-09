@@ -8,7 +8,6 @@ from abc import ABC, abstractmethod
 import numpy as np
 import obsarray
 
-import punpy
 from punpy.digital_effects_table.digital_effects_table_templates import (
     DigitalEffectsTableTemplates,
 )
@@ -1505,7 +1504,7 @@ class MeasurementFunction(ABC):
                         )
                         self.sizes_dict[str_corr_dims[idimc]] = corrlen
 
-                elif not corr_dims[idimc] in ydims:
+                elif corr_dims[idimc] not in ydims:
                     raise ValueError(
                         "punpy.measurement_function: The corr_dim (%s) is not in the measurand dimensions (%s)."
                         % (corr_dims[idimc], ydims)
@@ -1550,7 +1549,7 @@ class MeasurementFunction(ABC):
         :return: str dim, num dim
         """
         for i in range(self.output_vars):
-            if not dim in self.ydims[i]:
+            if dim not in self.ydims[i]:
                 raise ValueError(
                     "punpy.measurement_function: The repeat_dim or corr_dim (%s) is not in the measurand dimensions for each measurand (%s)."
                     % (dim, self.ydims)
@@ -1589,7 +1588,7 @@ class MeasurementFunction(ABC):
         :param ydims: list of dimensions of the measurand, in correct order. list of list of dimensions when there are multiple measurands. Default to None, in which case it is assumed to be the same as refxvar (see below) input quantity.
         :return: str dim, num dim
         """
-        if not dim in ydims:
+        if dim not in ydims:
             raise ValueError(
                 "punpy.measurement_function: The corr_dim (%s) is not in the measurand dimensions (%s)."
                 % (dim, ydims)
