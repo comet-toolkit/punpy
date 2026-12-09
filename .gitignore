@@ -1,5 +1,11 @@
+# macOS
+.DS_Store
+
 # Mypy cache
 .mypy_cache
+
+# Ruff cache
+.ruff_cache
 
 # Compiles docs for gitlab pages
 public
