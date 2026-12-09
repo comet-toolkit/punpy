@@ -113,9 +113,9 @@ class MeasurementFunctionUtils:
                                     self._check_repeat_err_corr_same(
                                         repeat_dims_errcorrs[repeat_dim], "systematic"
                                     )
-                                    repeat_dims_errcorrs[repeat_dim][
-                                        "form"
-                                    ] = "systematic"
+                                    repeat_dims_errcorrs[repeat_dim]["form"] = (
+                                        "systematic"
+                                    )
         return repeat_dims_errcorrs
 
     def _set_repeat_dims_errcorrs(
@@ -233,7 +233,7 @@ class MeasurementFunctionUtils:
 
             else:
                 self.repeat_dims_form = "structured"
-        except:
+        except Exception:
             if np.all(
                 [
                     repeat_dims_errcorrs[0][repeat_dim]["form"] == "random"
@@ -358,7 +358,7 @@ class MeasurementFunctionUtils:
                                                 inputs[iv], idim2, ydims[0].index(dim2)
                                             )
                                     else:
-                                        tileshape[ydim[0].index(dim)] = sizes_dict[dim]
+                                        tileshape[ydims[0].index(dim)] = sizes_dict[dim]
                                         inputs[iv] = np.tile(inputs[iv], tileshape)
                 elif var in dataset.keys():
                     inputs[iv] = dataset[var]
@@ -470,7 +470,7 @@ class MeasurementFunctionUtils:
                 data = ds[uvar]
                 if data.attrs["units"] == "%":
                     return data.values / 100 * np.abs(ds[var].values)
-            except:
+            except Exception:
                 keys = np.array(list(ds.keys()))
                 uvar_ids = [
                     ("_%s_%s" % (form, var) in key) and (key[0] == "u") for key in keys
@@ -647,27 +647,13 @@ class MeasurementFunctionUtils:
         else:
             try:
                 uvar = "%s_%s" % (form, var)
-                data = ds[uvar]
-            except:
-                keys = np.array(list(ds.keys()))
-                uvar_ids = [
-                    ("_%s_%s" % (form, var) in key) and (key[0] == "u") for key in keys
-                ]
-                uvar = keys[uvar_ids]
-                if len(uvar) > 0:
-                    data = ds[uvar[0]]
-                else:
-                    data = None
-
-            try:
-                uvar = "%s_%s" % (form, var)
                 if self.use_err_corr_dict:
                     return self._convert_err_corr_dict_to_num(
                         dsu[uvar].err_corr_dict(), var_dims
                     )
                 else:
                     return dsu[uvar].err_corr_matrix().values
-            except:
+            except Exception:
                 keys = np.array(list(ds.keys()))
                 uvar_ids = [
                     ("_%s_%s" % (form, var) in key) and (key[0] == "u") for key in keys

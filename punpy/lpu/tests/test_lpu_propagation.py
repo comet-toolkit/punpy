@@ -578,7 +578,7 @@ class TestLPUPropagation(unittest.TestCase):
             for xerrd in xerrsd
         ]
 
-        out = prop._perform_checks(
+        prop._perform_checks(
             functionc,
             xsc,
             xerrsc,
@@ -591,7 +591,7 @@ class TestLPUPropagation(unittest.TestCase):
             param_fixed=None,
         )
 
-        out = prop._perform_checks(
+        prop._perform_checks(
             functiond,
             xsd,
             xerrsd,
@@ -604,7 +604,7 @@ class TestLPUPropagation(unittest.TestCase):
             param_fixed=[True, False, False],
         )
         try:
-            out = prop._perform_checks(
+            prop._perform_checks(
                 functionc,
                 xsc,
                 xerrsc,
@@ -616,7 +616,7 @@ class TestLPUPropagation(unittest.TestCase):
                 Jx_diag=None,
                 param_fixed=None,
             )
-            out = prop._perform_checks(
+            prop._perform_checks(
                 functiond,
                 xsd,
                 xerrsd,
@@ -628,7 +628,9 @@ class TestLPUPropagation(unittest.TestCase):
                 Jx_diag=None,
                 param_fixed=[True, False, False],
             )
-        except:
+        # LPUPropagation._perform_checks calls exit() rather than raising, so
+        # the invalid-argument cases below come back as SystemExit.
+        except (Exception, SystemExit):
             print("done")
 
 

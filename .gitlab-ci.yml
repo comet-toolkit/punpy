@@ -29,7 +29,6 @@ cache:
   key: ${CI_JOB_NAME}
   paths:
     - .cache/pip
-    - .tox/
     - venv/
 
 # Make a template for steps that use a python virtual env
@@ -54,39 +53,42 @@ cache:
 
 ### Linting ###
 
-black:
-  image: 
-    name: cytopia/black
-    entrypoint: [""]
+ruff:
+  image: "python:3.13"
   stage: Static Analysis
   script:
-    - black --check punpy
+    - pip install ruff==0.15.13
+    - ruff format --check punpy
+    - ruff check punpy
   allow_failure: true
   needs: []
 
 
 mypy:
-  image:
-    name: grktsh/mypy
-    entrypoint: [""]
+  image: "python:3.13"
   stage: Static Analysis
   script:
+    - pip install mypy==2.1.0 numpy xarray
     - mypy punpy
   allow_failure: true
   needs: []
 
 
 ### Tests ###
-.tox:
+.pytest:
   extends: .py_venv
   script:
     - pwd
     - ls -l
     - export PYTHONPATH="$PYTHONPATH:."
     - python -c "import sys;print(sys.path)"
-    - pip install tox
     - mkdir test_report
-    - tox
+    - pytest
+        --html=test_report/report.html
+        --cov-report html:test_report/cov_report
+        --cov-report xml:test_report/coverage.xml
+        --junitxml=test_report/junit.xml
+        --cov=punpy
   coverage: '/^TOTAL.+?(\d+\%)$/'
   needs: []
   artifacts:
@@ -96,34 +98,26 @@ mypy:
       - test_report/cov_report
     expire_in: 1 hour
 
-#tox-3.7:
-#  extends: ".tox"
-#  stage: "Test"
-#  image: "python:3.7"
-#  rules:
-#    - if: '$CI_COMMIT_TAG'
-#      when: always
-
-tox-3.9:
-  extends: ".tox"
+test-3.11:
+  extends: ".pytest"
   stage: "Test"
-  image: "python:3.9"
+  image: "python:3.11"
+
+test-3.12:
+  extends: ".pytest"
+  stage: "Test"
+  image: "python:3.12"
   rules:
     - if: '$CI_COMMIT_TAG'
       when: always
 
-tox-3.11:
-  extends: ".tox"
+test-3.13:
+  extends: ".pytest"
   stage: "Test"
-  image: "python:3.11"
-
-#tox-3.13:
-#  extends: ".tox"
-#  stage: "Test"
-#  image: "python:3.13"
-#  rules:
-#    - if: '$CI_COMMIT_TAG'
-#      when: always
+  image: "python:3.13"
+  rules:
+    - if: '$CI_COMMIT_TAG'
+      when: always
 
 
 # tox_slowtests:
@@ -147,13 +141,12 @@ tox-3.11:
 #       - ls -l
 #       - export PYTHONPATH="$PYTHONPATH:."
 #       - python -c "import sys;print(sys.path)"
-#       - pip install tox
-#       - tox -- --runslow
+#       - pytest --runslow
 #     coverage: '/^TOTAL.+?(\d+\%)$/'
 #     needs: []
 
 test_report:
-  needs: ["tox-3.11"]
+  needs: ["test-3.11"]
   stage: Publish test report
   image: 
      name: oberonamsterdam/wkhtmltopdf

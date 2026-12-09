@@ -458,7 +458,7 @@ class DigitalEffectsTableTemplates(ABC):
             ds = ds.drop(u_comp)
             if err_corr_comp is not None:
                 ds = ds.drop(err_corr_comp)
-        except:
+        except Exception:
             pass
         return ds
 
@@ -485,7 +485,7 @@ class DigitalEffectsTableTemplates(ABC):
                     try:
                         if ds[var].attrs[key] == ds_pre[var].attrs[key]:
                             err_corr_warn = True
-                    except:
+                    except Exception:
                         err_corr_warn = True
 
                 else:
@@ -502,7 +502,7 @@ class DigitalEffectsTableTemplates(ABC):
         for var in ds.variables:
             try:
                 ds_pre = ds_pre.drop(var)
-            except:
+            except Exception:
                 continue
 
         ds_out = xr.merge([ds, ds_pre])

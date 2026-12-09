@@ -45,7 +45,7 @@ def functionb_fail(x1, x2):
     with np.errstate(divide="raise"):
         try:
             return 2 * x1 - x2 / zero_or_one
-        except:
+        except Exception:
             return np.nan
 
 
@@ -846,8 +846,6 @@ class TestMCPropagation(unittest.TestCase):
 
         prop = MCPropagation(20000, parallel_cores=4)
 
-        corrd = [np.eye(len(xerrd[:, 0, 0].ravel())) for xerrd in xerrsd]
-
         MC_x = prop.generate_MC_sample(xsd, xerrsd, corr_x=["rand", "rand"])
         MC_y1 = prop.run_samples(functiond, MC_x, output_vars=2, start=0, end=10000)
         MC_y2 = prop.run_samples(functiond, MC_x, output_vars=2, start=10000, end=20000)
@@ -890,7 +888,7 @@ class TestMCPropagation(unittest.TestCase):
             np.ones((len(xerrd[0].ravel()), len(xerrd[0].ravel()))) for xerrd in xerrsd
         ]
 
-        out = prop._perform_checks(
+        prop._perform_checks(
             functionc,
             xsc,
             xerrsc,
@@ -904,7 +902,7 @@ class TestMCPropagation(unittest.TestCase):
             refyvar=0,
         )
 
-        out = prop._perform_checks(
+        prop._perform_checks(
             functiond,
             xsd,
             xerrsd,
@@ -918,7 +916,7 @@ class TestMCPropagation(unittest.TestCase):
             refyvar=0,
         )
         try:
-            out = prop._perform_checks(
+            prop._perform_checks(
                 functionc,
                 xsc,
                 xerrsc,
@@ -931,7 +929,7 @@ class TestMCPropagation(unittest.TestCase):
                 param_fixed=None,
                 refyvar=0,
             )
-            out = prop._perform_checks(
+            prop._perform_checks(
                 functiond,
                 xsd,
                 xerrsd,
@@ -944,7 +942,7 @@ class TestMCPropagation(unittest.TestCase):
                 param_fixed=[True, False, False],
                 refyvar=0,
             )
-        except:
+        except Exception:
             print("done")
 
 

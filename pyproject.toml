@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "punpy"
+dynamic = ["version"]
+description = "Propagating UNcertainties in PYthon"
+readme = "README.md"
+license-files = ["LICENSE"]
+authors = [{name = "CoMet Toolkit Team", email = "team@comet-toolkit.org"}]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "numpy",
+    "xarray",
+    "comet_maths>=1.0.5",
+    "obsarray>=1.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Pinned: both gate CI. Bump deliberately, not incidentally.
+    "ruff==0.15.13",
+    "mypy==2.1.0",
+    "pre-commit",
+    "pytest",
+    "pytest-html",
+    "pytest-cov",
+]
+docs = [
+    "sphinx",
+    "sphinx_book_theme",
+    "sphinx_design",
+    "sphinx_autosummary_accessors",
+    "ipython",
+]
+
+[project.urls]
+Homepage = "https://github.com/comet-toolkit/punpy"
+Documentation = "https://punpy.readthedocs.io"
+
+[tool.setuptools.packages.find]
+include = ["punpy*"]
+
+[tool.setuptools_scm]
+# version inferred from git tags (e.g. v1.1.0); no extra config needed
+
+[tool.mypy]
+allow_untyped_globals = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["punpy.*.tests.*"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["punpy"]
+addopts = "-p no:warnings"
+
+[tool.ruff]
+# 88 (black's default) rather than the MetEOR template's 120, so switching from
+# black to ruff format doesn't reflow the existing codebase.
+line-length = 88
+exclude = ["docs"]
+
+[tool.ruff.lint]
+# ruff's historical defaults, stated explicitly so a version bump cannot widen
+# the gate without someone choosing to.
+select = ["E4", "E7", "E9", "F"]
+extend-ignore = ["W291"]
+
+[tool.ruff.lint.per-file-ignores]
+"punpy/__init__.py" = ["E402", "F401", "F403"]

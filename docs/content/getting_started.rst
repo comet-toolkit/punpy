@@ -13,9 +13,10 @@ Dependencies
 
 Punpy has the following dependencies:
 
-* Python (3.7 or above)
+* Python (3.11 or above)
 * `numpy <https://numpy.org>`_
 * `scipy <https://scipy.org>`_
+* `xarray <https://docs.xarray.dev/en/stable/>`_
 * `emcee <https://emcee.readthedocs.io/en/stable/>`_
 * `comet_maths <https://comet-maths.readthedocs.io/en/latest/>`_
 * `obsarray <https://obsarray.readthedocs.io/en/latest/>`_

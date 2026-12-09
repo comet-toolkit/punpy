@@ -1,1 +1,2 @@
-include punpy/_version.py
+include README.md
+include LICENSE

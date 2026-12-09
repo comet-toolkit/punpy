@@ -4,7 +4,6 @@ from multiprocessing import Pool
 
 import comet_maths as cm
 import numpy as np
-from inspect import signature
 
 import punpy.utilities.utilities as util
 
@@ -603,17 +602,20 @@ class LPUPropagation:
         xshapes = [xi.shape for xi in x]
         if (xshapes.count(xshapes[0]) == len(xshapes)) and repeat_dims == -99:
             if output_vars == 1:
-                fun = lambda c: (
-                    func(*c) if len(c) == len(xshapes) else func(*c.reshape(len(x), -1))
-                )
-            else:
-                fun = lambda c: (
-                    np.concatenate(func(*c))
-                    if len(c) == len(xshapes)
-                    else np.concatenate(func(*c.reshape(len(x), -1)))
-                )
-        else:
 
+                def fun(c):
+                    if len(c) == len(xshapes):
+                        return func(*c)
+                    return func(*c.reshape(len(x), -1))
+
+            else:
+
+                def fun(c):
+                    if len(c) == len(xshapes):
+                        return np.concatenate(func(*c))
+                    return np.concatenate(func(*c.reshape(len(x), -1)))
+
+        else:
             clims = [0]
             for i in range(len(x)):
                 size = 1
@@ -621,21 +623,26 @@ class LPUPropagation:
                     size *= dim
                 clims = np.append(clims, clims[i] + size)
             if output_vars == 1:
-                fun = lambda c: func(
-                    *[
-                        c[clims[i] : clims[i + 1]].reshape(x[i].shape)
-                        for i in range(len(x))
-                    ]
-                )
-            else:
-                fun = lambda c: np.concatenate(
-                    func(
+
+                def fun(c):
+                    return func(
                         *[
                             c[clims[i] : clims[i + 1]].reshape(x[i].shape)
                             for i in range(len(x))
                         ]
                     )
-                )
+
+            else:
+
+                def fun(c):
+                    return np.concatenate(
+                        func(
+                            *[
+                                c[clims[i] : clims[i + 1]].reshape(x[i].shape)
+                                for i in range(len(x))
+                            ]
+                        )
+                    )
 
         # find the shape
         if output_vars == 1:
@@ -671,7 +678,7 @@ class LPUPropagation:
                     u_x[i] = np.zeros(x[i].shape)
                 else:
                     u_x[i] = 0.0
-            if np.sum(u_x[i]) != 0 and fixed_corr_var == True:
+            if np.sum(u_x[i]) != 0 and fixed_corr_var == True:  # noqa: E712 (True is distinct from an int index)
                 count += 1
                 var = i
             if corr_x is not None:

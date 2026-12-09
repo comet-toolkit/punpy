@@ -35,7 +35,7 @@ def select_repeated_x(x, u_x, param_fixed, i, repeat_dims, repeat_shape):
     for j in range(len(x)):
         selected = False
         if param_fixed is not None:
-            if param_fixed[j] == True:
+            if param_fixed[j]:
                 xb[j] = x[j]
                 u_xb[j] = u_x[j]
                 selected = True
@@ -59,7 +59,7 @@ def select_repeated_x(x, u_x, param_fixed, i, repeat_dims, repeat_shape):
                     try:
                         xb[j] = xb[j][ii]
                         u_xb[j] = u_xb[j][ii]
-                    except:
+                    except Exception:
                         pass
 
     return xb, u_xb

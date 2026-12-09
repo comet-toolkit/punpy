@@ -8,7 +8,6 @@ from abc import ABC, abstractmethod
 import numpy as np
 import obsarray
 
-import punpy
 from punpy.digital_effects_table.digital_effects_table_templates import (
     DigitalEffectsTableTemplates,
 )
@@ -696,7 +695,7 @@ class MeasurementFunction(ABC):
                             use_ds_out_pre_unmodified,
                         )
 
-                    except:
+                    except Exception:
                         warnings.warn(
                             "not able to set %s in the output dataset"
                             % (
@@ -711,7 +710,7 @@ class MeasurementFunction(ABC):
                         ds_out.drop(
                             "err_corr_" + comp_list_out[icomp] + "_" + self.yvariable[i]
                         )
-                    except:
+                    except Exception:
                         pass
 
                 if u_comp_y is None:
@@ -731,7 +730,7 @@ class MeasurementFunction(ABC):
                     if store_unc_percent:
                         ds_out[
                             "u_rel_" + comp_list_out[icomp] + "_" + self.yvariable[i]
-                        ].values = (u_comp_y[i] / np.abs(y[i]) * 100)
+                        ].values = u_comp_y[i] / np.abs(y[i]) * 100
                     else:
                         ds_out[
                             "u_" + comp_list_out[icomp] + "_" + self.yvariable[i]
@@ -824,7 +823,7 @@ class MeasurementFunction(ABC):
 
         try:
             return np.array(self.meas_function(*input_qty))
-        except:
+        except Exception:
             return np.array(self.meas_function(*input_qty), dtype=object)
 
     def propagate_total(self, *args, expand=False, return_corr=True):
@@ -840,7 +839,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for total uncertainty component, error-correlation matrix of measurand for total uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -909,7 +908,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for random uncertainty component
         :rtype: numpy.ndarray
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -951,7 +950,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for systematic uncertainty component
         :rtype: numpy.ndarray
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -993,7 +992,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for structured uncertainty component, error-correlation matrix of measurand for structured uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -1062,7 +1061,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for specific uncertainty component, error-correlation matrix of measurand for specific uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
 
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
@@ -1145,7 +1144,7 @@ class MeasurementFunction(ABC):
                         + "_"
                         + self.str_corr_dims[i][0]
                     ].values = corr_y[i]
-                except:
+                except Exception:
                     ds_out[err_corr_string + self.yvariable[i]].values = corr_y[i]
             else:
                 for j, corr_dim in enumerate(self.str_corr_dims[i]):
@@ -1167,7 +1166,7 @@ class MeasurementFunction(ABC):
                             ds_out[
                                 err_corr_string + self.yvariable[i] + "_" + corr_dim[j]
                             ].values = corr_y[i][jj]
-        except:
+        except Exception:
             if use_ds_out_pre_unmodified:
                 valid_keys = [
                     key
@@ -1210,7 +1209,7 @@ class MeasurementFunction(ABC):
                     for dataset in args:
                         try:
                             self.ydims[i] = dataset[self.refxvar].dims
-                        except:
+                        except Exception:
                             continue
 
         if self.output_vars > 1 and (
@@ -1237,7 +1236,7 @@ class MeasurementFunction(ABC):
                                 self.sizes_dict[dim] = dataset[
                                     self.refxvar
                                 ].values.shape[idim]
-                        except:
+                        except Exception:
                             continue
 
         # run the measurement function
@@ -1259,7 +1258,7 @@ class MeasurementFunction(ABC):
                     for idim, dim in enumerate(self.ydims[i]):
                         try:
                             self.sizes_dict[dim] = y[i].shape[idim]
-                        except:
+                        except Exception:
                             raise ValueError()
 
         # check repeat dims and convert to num and str versions
@@ -1505,7 +1504,7 @@ class MeasurementFunction(ABC):
                         )
                         self.sizes_dict[str_corr_dims[idimc]] = corrlen
 
-                elif not corr_dims[idimc] in ydims:
+                elif corr_dims[idimc] not in ydims:
                     raise ValueError(
                         "punpy.measurement_function: The corr_dim (%s) is not in the measurand dimensions (%s)."
                         % (corr_dims[idimc], ydims)
@@ -1550,7 +1549,7 @@ class MeasurementFunction(ABC):
         :return: str dim, num dim
         """
         for i in range(self.output_vars):
-            if not dim in self.ydims[i]:
+            if dim not in self.ydims[i]:
                 raise ValueError(
                     "punpy.measurement_function: The repeat_dim or corr_dim (%s) is not in the measurand dimensions for each measurand (%s)."
                     % (dim, self.ydims)
@@ -1589,7 +1588,7 @@ class MeasurementFunction(ABC):
         :param ydims: list of dimensions of the measurand, in correct order. list of list of dimensions when there are multiple measurands. Default to None, in which case it is assumed to be the same as refxvar (see below) input quantity.
         :return: str dim, num dim
         """
-        if not dim in ydims:
+        if dim not in ydims:
             raise ValueError(
                 "punpy.measurement_function: The corr_dim (%s) is not in the measurand dimensions (%s)."
                 % (dim, ydims)
