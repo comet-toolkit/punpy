@@ -964,7 +964,7 @@ class MCPropagation:
                     warnings.warn(
                         "One of your error correlation matrices has nans (of inf). This can cause issues in the uncertainty propagation. Please remove or replace your nans."
                     )
-            except:
+            except Exception:
                 pass
 
             if hasattr(x[i], "__shape__"):
@@ -1009,7 +1009,7 @@ class MCPropagation:
                     if self.dtype is not None:
                         u_x[i] = np.array(u_x[i], dtype=self.dtype)
 
-            if np.sum(u_x[i]) != 0 and fixed_corr_var == True:
+            if np.sum(u_x[i]) != 0 and fixed_corr_var == True:  # noqa: E712 (True is distinct from an int index)
                 count += 1
                 var = i
 
@@ -1541,7 +1541,7 @@ class MCPropagation:
                             ],
                             dtype=self.dtype,
                         )
-                    except:
+                    except Exception:
                         MC_y_out = np.array(
                             [
                                 MC_y[i]
@@ -1579,7 +1579,7 @@ class MCPropagation:
                             ],
                             dtype=self.dtype,
                         )
-                    except:
+                    except Exception:
                         MC_y_out = np.array(
                             [
                                 MC_y[i]

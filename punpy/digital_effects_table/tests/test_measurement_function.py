@@ -9,9 +9,9 @@ import numpy as np
 import numpy.testing as npt
 import xarray as xr
 
-np.random.seed(2222)
-
 from punpy import MeasurementFunction, MCPropagation
+
+np.random.seed(2222)
 
 """___Authorship___"""
 __author__ = "Pieter De Vis"
@@ -365,7 +365,6 @@ class TestMeasurementFunction(unittest.TestCase):
             "u_rel_systematic_corr_rad_irr", L0data, calib_data
         )
 
-        u_y_syst = (u_y_syst_indep**2 + u_y_syst_corr**2) ** 0.5
         u_y_tot = (u_y_syst_indep**2 + u_y_syst_corr**2 + u_y_rand**2) ** 0.5
 
         ds_tot = hmf.propagate_ds_total(L0data, calib_data, store_unc_percent=True)
@@ -467,7 +466,6 @@ class TestMeasurementFunction(unittest.TestCase):
         )
 
         u_y_syst = (u_y_syst_indep**2 + u_y_syst_corr**2) ** 0.5
-        u_y_tot = (u_y_syst_indep**2 + u_y_syst_corr**2 + u_y_rand**2) ** 0.5
 
         npt.assert_allclose(
             L1data["u_rel_systematic_indep_irradiance"].values[mask],

@@ -695,7 +695,7 @@ class MeasurementFunction(ABC):
                             use_ds_out_pre_unmodified,
                         )
 
-                    except:
+                    except Exception:
                         warnings.warn(
                             "not able to set %s in the output dataset"
                             % (
@@ -710,7 +710,7 @@ class MeasurementFunction(ABC):
                         ds_out.drop(
                             "err_corr_" + comp_list_out[icomp] + "_" + self.yvariable[i]
                         )
-                    except:
+                    except Exception:
                         pass
 
                 if u_comp_y is None:
@@ -823,7 +823,7 @@ class MeasurementFunction(ABC):
 
         try:
             return np.array(self.meas_function(*input_qty))
-        except:
+        except Exception:
             return np.array(self.meas_function(*input_qty), dtype=object)
 
     def propagate_total(self, *args, expand=False, return_corr=True):
@@ -839,7 +839,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for total uncertainty component, error-correlation matrix of measurand for total uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -908,7 +908,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for random uncertainty component
         :rtype: numpy.ndarray
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -950,7 +950,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for systematic uncertainty component
         :rtype: numpy.ndarray
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -992,7 +992,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for structured uncertainty component, error-correlation matrix of measurand for structured uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
         )
@@ -1061,7 +1061,7 @@ class MeasurementFunction(ABC):
         :return: uncertainty on measurand for specific uncertainty component, error-correlation matrix of measurand for specific uncertainty component
         :rtype: tuple(numpy.ndarray, numpy.ndarray)
         """
-        y = self._check_sizes_and_run(*args, expand=expand)
+        self._check_sizes_and_run(*args, expand=expand)
 
         input_qty = self.utils.get_input_qty(
             args, expand=expand, sizes_dict=self.sizes_dict, ydims=self.ydims
@@ -1144,7 +1144,7 @@ class MeasurementFunction(ABC):
                         + "_"
                         + self.str_corr_dims[i][0]
                     ].values = corr_y[i]
-                except:
+                except Exception:
                     ds_out[err_corr_string + self.yvariable[i]].values = corr_y[i]
             else:
                 for j, corr_dim in enumerate(self.str_corr_dims[i]):
@@ -1166,7 +1166,7 @@ class MeasurementFunction(ABC):
                             ds_out[
                                 err_corr_string + self.yvariable[i] + "_" + corr_dim[j]
                             ].values = corr_y[i][jj]
-        except:
+        except Exception:
             if use_ds_out_pre_unmodified:
                 valid_keys = [
                     key
@@ -1209,7 +1209,7 @@ class MeasurementFunction(ABC):
                     for dataset in args:
                         try:
                             self.ydims[i] = dataset[self.refxvar].dims
-                        except:
+                        except Exception:
                             continue
 
         if self.output_vars > 1 and (
@@ -1236,7 +1236,7 @@ class MeasurementFunction(ABC):
                                 self.sizes_dict[dim] = dataset[
                                     self.refxvar
                                 ].values.shape[idim]
-                        except:
+                        except Exception:
                             continue
 
         # run the measurement function
@@ -1258,7 +1258,7 @@ class MeasurementFunction(ABC):
                     for idim, dim in enumerate(self.ydims[i]):
                         try:
                             self.sizes_dict[dim] = y[i].shape[idim]
-                        except:
+                        except Exception:
                             raise ValueError()
 
         # check repeat dims and convert to num and str versions
