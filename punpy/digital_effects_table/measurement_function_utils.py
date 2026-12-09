@@ -113,9 +113,9 @@ class MeasurementFunctionUtils:
                                     self._check_repeat_err_corr_same(
                                         repeat_dims_errcorrs[repeat_dim], "systematic"
                                     )
-                                    repeat_dims_errcorrs[repeat_dim][
-                                        "form"
-                                    ] = "systematic"
+                                    repeat_dims_errcorrs[repeat_dim]["form"] = (
+                                        "systematic"
+                                    )
         return repeat_dims_errcorrs
 
     def _set_repeat_dims_errcorrs(

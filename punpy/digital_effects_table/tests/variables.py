@@ -138,7 +138,7 @@ COMMON_VARIABLES_SERIES = {
         "dtype": np.uint32,
         "attributes": {
             "standard_name": "time",
-            "long_name": "Acquisition time in seconds since " "1970-01-01 " "00:00:00",
+            "long_name": "Acquisition time in seconds since 1970-01-01 00:00:00",
             "units": "s",
         },
     },
@@ -1125,7 +1125,7 @@ L_L2A_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "u_rel_systematic_reflectance",
-            "long_name": "Systematic reflectance " "relative uncertainty",
+            "long_name": "Systematic reflectance relative uncertainty",
             "units": "%",
         },
         "encoding": {"dtype": np.uint16, "scale_factor": 0.0001, "offset": 0.0},
@@ -1135,7 +1135,7 @@ L_L2A_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "corr_random_reflectance",
-            "long_name": "Correlation matrix of random " "reflectance " "uncertainty",
+            "long_name": "Correlation matrix of random reflectance uncertainty",
             "units": "-",
         },
         "encoding": {"dtype": np.int8, "scale_factor": 0.01, "offset": 0.0},
@@ -1145,9 +1145,7 @@ L_L2A_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "corr_systematic_reflectance",
-            "long_name": "Correlation matrix of systematic "
-            "reflectance "
-            "uncertainty",
+            "long_name": "Correlation matrix of systematic reflectance uncertainty",
             "units": "-",
         },
         "encoding": {"dtype": np.int8, "scale_factor": 0.01, "offset": 0.0},
@@ -1271,7 +1269,7 @@ W_L1C_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "u_rel_random_water_leaving_reflectance",
-            "long_name": "Random water leaving reflectance " "relative uncertainty",
+            "long_name": "Random water leaving reflectance relative uncertainty",
             "units": "%",
         },
         "encoding": {"dtype": np.uint16, "scale_factor": 0.0001, "offset": 0.0},
@@ -1370,7 +1368,7 @@ W_L1C_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "u_rel_random_epsilon",
-            "long_name": "Random epsilon " "relative uncertainty",
+            "long_name": "Random epsilon relative uncertainty",
             "units": "%",
         },
         "encoding": {"dtype": np.uint16, "scale_factor": 0.0001, "offset": 0.0},
@@ -1446,7 +1444,7 @@ L_L2B_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "u_rel_systematic_reflectance",
-            "long_name": "Systematic reflectance " "relative uncertainty",
+            "long_name": "Systematic reflectance relative uncertainty",
             "units": "%",
         },
         "encoding": {"dtype": np.uint16, "scale_factor": 0.0001, "offset": 0.0},
@@ -1456,7 +1454,7 @@ L_L2B_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "corr_random_reflectance",
-            "long_name": "Correlation matrix of random " "reflectance " "uncertainty",
+            "long_name": "Correlation matrix of random reflectance uncertainty",
             "units": "-",
         },
         "encoding": {"dtype": np.int8, "scale_factor": 0.01, "offset": 0.0},
@@ -1466,9 +1464,7 @@ L_L2B_REFLECTANCE_VARIABLES = {
         "dtype": np.float32,
         "attributes": {
             "standard_name": "corr_systematic_reflectance",
-            "long_name": "Correlation matrix of systematic "
-            "reflectance "
-            "uncertainty",
+            "long_name": "Correlation matrix of systematic reflectance uncertainty",
             "units": "-",
         },
         "encoding": {"dtype": np.int8, "scale_factor": 0.01, "offset": 0.0},

@@ -613,7 +613,6 @@ class LPUPropagation:
                     else np.concatenate(func(*c.reshape(len(x), -1)))
                 )
         else:
-
             clims = [0]
             for i in range(len(x)):
                 size = 1

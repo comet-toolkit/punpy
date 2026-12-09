@@ -731,7 +731,7 @@ class MeasurementFunction(ABC):
                     if store_unc_percent:
                         ds_out[
                             "u_rel_" + comp_list_out[icomp] + "_" + self.yvariable[i]
-                        ].values = (u_comp_y[i] / np.abs(y[i]) * 100)
+                        ].values = u_comp_y[i] / np.abs(y[i]) * 100
                     else:
                         ds_out[
                             "u_" + comp_list_out[icomp] + "_" + self.yvariable[i]
